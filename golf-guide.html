@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Golf Guide — Master the Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a2e1a;
+    --green-mid: #2d5a27;
+    --green-light: #4a7c3f;
+    --green-pale: #8fbc6a;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #faf8f4;
+    --text-dark: #1a1a1a;
+    --text-mid: #3d3d3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26, 46, 26, 0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { font-style: italic; font-weight: 400; color: var(--cream); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,240,232,0.75);
+    text-decoration: none;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(45,90,39,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(245,240,232,1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(245,240,232,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  /* Animated circles */
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  .hero-circle:nth-child(1) { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0s; }
+  .hero-circle:nth-child(2) { width: 900px; height: 900px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 2s; }
+  .hero-circle:nth-child(3) { width: 1200px; height: 1200px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 4s; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 24px;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 900; line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300; font-style: italic;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 56px;
+    letter-spacing: 0.02em;
+  }
+  .hero-nav-pills {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center;
+  }
+  .hero-pill {
+    padding: 10px 24px;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s;
+    background: rgba(201,168,76,0.05);
+  }
+  .hero-pill:hover {
+    background: var(--gold);
+    color: var(--green-deep);
+    border-color: var(--gold);
+  }
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(245,240,232,0.4);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 120px 0; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--green-deep);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--green-light); }
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 300; line-height: 1.7;
+    color: var(--text-mid);
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--green-light), transparent);
+    margin: 0 48px;
+  }
+
+  /* ── CLUBS SECTION ── */
+  #clubs { background: var(--white); }
+
+  .clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px;
+    background: var(--cream-dark);
+    border: 2px solid var(--cream-dark);
+  }
+  .club-card {
+    background: var(--white);
+    padding: 36px 28px;
+    cursor: default;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .club-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .club-card:hover { background: var(--green-deep); }
+  .club-card:hover .club-name { color: var(--gold); }
+  .club-card:hover .club-desc { color: rgba(245,240,232,0.7); }
+  .club-card:hover .club-icon { color: var(--gold-light); }
+  .club-card:hover::after { transform: scaleX(1); }
+  .club-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .club-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+  .club-range {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .club-desc {
+    font-size: 0.88rem; line-height: 1.6;
+    color: var(--text-mid);
+    transition: color 0.3s;
+  }
+  .club-badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 3px 10px;
+    background: rgba(74,124,63,0.1);
+    color: var(--green-light);
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .club-card:hover .club-badge {
+    background: rgba(201,168,76,0.2);
+    color: var(--gold-light);
+  }
+
+  /* Club count note */
+  .clubs-note {
+    margin-top: 40px;
+    padding: 24px 32px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    border-left: 4px solid var(--gold);
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .clubs-note-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .clubs-note-text { font-size: 0.9rem; line-height: 1.6; color: rgba(245,240,232,0.85); }
+  .clubs-note-text strong { color: var(--gold-light); }
+
+  /* ── EQUIPMENT SECTION ── */
+  #equipment { background: var(--green-deep); }
+  #equipment .section-title { color: var(--cream); }
+  #equipment .section-intro { color: rgba(245,240,232,0.65); }
+
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .equipment-category {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px;
+    transition: border-color 0.3s;
+  }
+  .equipment-category:hover { border-color: rgba(201,168,76,0.5); }
+  .equipment-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .equipment-cat-sub {
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(245,240,232,0.35);
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .equipment-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .equipment-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.88rem; color: rgba(245,240,232,0.75); line-height: 1.5;
+  }
+  .equipment-item-dot {
+    width: 6px; height: 6px;
+    background: var(--green-pale);
+    border-radius: 50%;
+    flex-shrink: 0; margin-top: 5px;
+  }
+  .equipment-item strong { color: var(--cream); font-weight: 500; }
+  .eq-essential-tag {
+    display: inline-block; margin-top: 16px;
+    padding: 4px 10px;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* ── RULES SECTION ── */
+  #rules { background: var(--cream); }
+
+  .rules-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .rules-layout { grid-template-columns: 1fr; gap: 40px; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .section-inner { padding: 0 24px; }
+  }
+
+  .rules-list { display: flex; flex-direction: column; gap: 0; }
+  .rule-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .rule-item:first-child { border-top: 1px solid var(--cream-dark); }
+  .rule-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 0;
+  }
+  .rule-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--gold); opacity: 0.6;
+    flex-shrink: 0; width: 28px;
+  }
+  .rule-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--green-deep);
+    flex: 1;
+  }
+  .rule-toggle { font-size: 1rem; color: var(--gold); transition: transform 0.3s; }
+  .rule-item.open .rule-toggle { transform: rotate(45deg); }
+  .rule-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    font-size: 0.9rem; line-height: 1.7;
+    color: var(--text-mid);
+    padding-left: 44px;
+  }
+  .rule-item.open .rule-body { max-height: 400px; padding-top: 14px; }
+  .penalty-tag {
+    display: inline-block; margin-top: 10px;
+    padding: 3px 10px;
+    background: rgba(180,60,60,0.1);
+    color: #c0392b;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px; font-weight: 500;
+  }
+  .note-tag {
+    display: inline-block; margin-top: 10px;
+    padding: 3px 10px;
+    background: rgba(74,124,63,0.1);
+    color: var(--green-light);
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px; font-weight: 500;
+  }
+
+  .rules-sidebar {
+    position: sticky; top: 88px;
+  }
+  .penalty-card {
+    background: var(--green-deep);
+    padding: 40px;
+    margin-bottom: 24px;
+  }
+  .penalty-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; font-style: italic;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .penalty-table { width: 100%; border-collapse: collapse; }
+  .penalty-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .penalty-table tr:last-child { border: none; }
+  .penalty-table td {
+    padding: 12px 0;
+    font-size: 0.85rem; color: rgba(245,240,232,0.7);
+    vertical-align: top;
+  }
+  .penalty-table td:first-child { color: var(--cream); font-weight: 500; padding-right: 16px; }
+  .penalty-table td:last-child { color: var(--gold-light); text-align: right; white-space: nowrap; }
+
+  .etiquette-card {
+    background: linear-gradient(135deg, #f5f0e8, #ece4d4);
+    padding: 32px;
+    border-left: 4px solid var(--green-light);
+  }
+  .etiquette-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 16px;
+  }
+  .etiquette-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .etiquette-items li {
+    font-size: 0.88rem; color: var(--text-mid); line-height: 1.5;
+    display: flex; gap: 10px;
+  }
+  .etiquette-items li::before { content: '✓'; color: var(--green-light); font-weight: 700; flex-shrink: 0; }
+
+  /* ── SCORING SECTION ── */
+  #scoring { background: var(--white); }
+
+  .scoring-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 2px;
+    background: var(--cream-dark);
+    border: 2px solid var(--cream-dark);
+    margin-bottom: 48px;
+  }
+  .score-card {
+    background: var(--white);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .score-card:hover { background: var(--green-deep); }
+  .score-card:hover .score-name { color: var(--gold); }
+  .score-card:hover .score-rel,
+  .score-card:hover .score-desc { color: rgba(245,240,232,0.7); }
+  .score-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .score-rel {
+    font-size: 1.8rem; font-weight: 300;
+    color: var(--green-light);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .score-desc {
+    font-size: 0.8rem; color: var(--text-mid); line-height: 1.5;
+    transition: color 0.3s;
+  }
+
+  .handicap-explainer {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .handicap-explainer { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
+    .scoring-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .handicap-text .section-label { color: var(--gold-light); }
+  .handicap-text .section-label::before { background: var(--gold-light); }
+  .handicap-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+  .handicap-body {
+    font-size: 0.95rem; line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+  }
+  .handicap-stats { display: flex; flex-direction: column; gap: 24px; }
+  .hstat {
+    padding: 24px;
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--gold);
+  }
+  .hstat-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .hstat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: var(--cream);
+  }
+  .hstat-sub { font-size: 0.82rem; color: rgba(245,240,232,0.5); margin-top: 4px; }
+
+  /* ── COURSE SECTION ── */
+  #course { background: var(--cream); }
+  .course-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  @media (max-width: 900px) {
+    .course-layout { grid-template-columns: 1fr; }
+  }
+  .course-visual {
+    position: relative;
+    background: linear-gradient(160deg, #1a3a1a 0%, #2d6b2a 50%, #4a7c3f 100%);
+    height: 420px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* SVG hole illustration */
+  .course-svg { width: 100%; height: 100%; }
+
+  .hole-anatomy { display: flex; flex-direction: column; gap: 24px; }
+  .anatomy-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 24px;
+    background: var(--white);
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .anatomy-item:hover { border-left-color: var(--gold); }
+  .anatomy-emoji { font-size: 1.6rem; flex-shrink: 0; }
+  .anatomy-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--green-deep); margin-bottom: 4px;
+  }
+  .anatomy-desc { font-size: 0.85rem; line-height: 1.6; color: var(--text-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep);
+    padding: 60px 48px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1rem;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 32px;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-bottom: 40px; }
+  .footer-links a {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,240,232,0.45); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy {
+    font-size: 0.75rem; color: rgba(245,240,232,0.2);
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ── ANIMATIONS ON SCROLL ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── LEGENDS SECTION ── */
+  #legends { background: var(--cream); }
+
+  .legends-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--cream-dark);
+    border: 2px solid var(--cream-dark);
+    margin-bottom: 80px;
+  }
+  @media (max-width: 900px) {
+    .legends-intro-grid { grid-template-columns: 1fr; }
+  }
+  .legend-stat-box {
+    background: var(--white);
+    padding: 36px 32px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .legend-stat-box:hover { background: var(--green-deep); }
+  .legend-stat-box:hover .lsb-num,
+  .legend-stat-box:hover .lsb-label { color: var(--gold); }
+  .legend-stat-box:hover .lsb-sub { color: rgba(245,240,232,0.5); }
+  .lsb-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--green-deep); line-height: 1;
+    transition: color 0.3s;
+  }
+  .lsb-label {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-top: 8px; margin-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .lsb-sub { font-size: 0.8rem; color: var(--text-mid); transition: color 0.3s; }
+
+  /* Player cards */
+  .player-card {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 0;
+    background: var(--white);
+    margin-bottom: 3px;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .player-card:hover { box-shadow: 0 12px 60px rgba(26,46,26,0.12); }
+  .player-card.reverse { grid-template-columns: 1fr 340px; }
+  @media (max-width: 900px) {
+    .player-card,
+    .player-card.reverse { grid-template-columns: 1fr; }
+    .player-card.reverse .player-portrait { order: -1; }
+  }
+
+  .player-portrait {
+    position: relative; overflow: hidden;
+    min-height: 480px;
+  }
+  .player-portrait-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11rem;
+    user-select: none;
+  }
+  .player-portrait-overlay {
+    position: absolute; inset: 0;
+  }
+  .player-portrait-number {
+    position: absolute; bottom: 24px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem; font-weight: 900; line-height: 1;
+    opacity: 0.07; color: var(--cream);
+    user-select: none;
+  }
+  .player-portrait-name {
+    position: absolute; bottom: 28px; left: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-style: italic; font-weight: 400;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 0.05em;
+  }
+  .player-portrait-flag {
+    position: absolute; top: 24px; left: 24px;
+    font-size: 2rem;
+  }
+
+  .player-info {
+    padding: 52px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .player-era {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .player-era::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .player-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+  }
+  .player-nickname {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; font-weight: 300;
+    color: var(--green-light);
+    margin-bottom: 28px;
+  }
+  .player-bio {
+    font-size: 0.92rem; line-height: 1.85;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+  }
+  .player-bio p + p { margin-top: 14px; }
+  .player-stats-row {
+    display: flex; flex-wrap: wrap; gap: 0;
+    border: 1px solid var(--cream-dark);
+    margin-bottom: 28px;
+  }
+  .pstat {
+    flex: 1; min-width: 80px;
+    padding: 16px 20px;
+    border-right: 1px solid var(--cream-dark);
+    text-align: center;
+  }
+  .pstat:last-child { border-right: none; }
+  .pstat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1;
+  }
+  .pstat-key {
+    font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    margin-top: 4px;
+  }
+  .player-majors {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .major-tag {
+    padding: 5px 14px;
+    border: 1px solid var(--cream-dark);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--text-mid);
+    background: var(--cream);
+    transition: all 0.2s;
+  }
+  .major-tag.won {
+    background: var(--green-deep);
+    color: var(--gold-light);
+    border-color: var(--green-deep);
+  }
+  .major-label {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-mid); opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  /* Timeline quote */
+  .player-quote {
+    margin: 0 0 0 0;
+    padding: 20px 24px;
+    border-left: 3px solid var(--gold);
+    background: linear-gradient(to right, rgba(201,168,76,0.06), transparent);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; font-weight: 300;
+    color: var(--text-mid); line-height: 1.6;
+  }
+  .player-quote cite {
+    display: block; margin-top: 8px;
+    font-style: normal; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">The <span>Golf</span> Guide</div>
+  <ul class="nav-links">
+    <li><a href="#clubs">Clubs</a></li>
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#scoring">Scoring</a></li>
+    <li><a href="#course">The Course</a></li>
+    <li><a href="#legends">Legends</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">A Complete Beginner's Reference</p>
+    <h1 class="hero-title">Master<br><em>The Game</em></h1>
+    <p class="hero-subtitle">Clubs · Equipment · Rules · Scoring · Etiquette</p>
+    <div class="hero-nav-pills">
+      <a href="#clubs" class="hero-pill">The Clubs</a>
+      <a href="#equipment" class="hero-pill">Equipment</a>
+      <a href="#rules" class="hero-pill">Rules & Penalties</a>
+      <a href="#scoring" class="hero-pill">Scoring</a>
+      <a href="#course" class="hero-pill">The Course</a>
+      <a href="#legends" class="hero-pill">Legends</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ═══════════ CLUBS ═══════════ -->
+<section id="clubs">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">The Arsenal</p>
+      <h2 class="section-title">Understanding<br><em>Your Clubs</em></h2>
+      <p class="section-intro">Every golfer carries up to 14 clubs, each engineered for different distances and scenarios. Knowing which to reach for is fundamental to the game.</p>
+    </div>
+
+    <div class="clubs-grid reveal reveal-delay-1">
+
+      <div class="club-card">
+        <div class="club-icon">🏌️</div>
+        <div class="club-name">Driver</div>
+        <div class="club-range">200–300+ yards</div>
+        <div class="club-desc">The longest club in your bag with the largest clubhead. Used exclusively to tee off on par-4s and par-5s. Low loft (8–12°) produces maximum distance.</div>
+        <span class="club-badge">Loft: 8–12°</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">🌲</div>
+        <div class="club-name">Fairway Woods</div>
+        <div class="club-range">150–250 yards</div>
+        <div class="club-desc">3-wood and 5-wood bridge the gap between your driver and irons. Excellent for long shots from the fairway or even the tee on tight holes.</div>
+        <span class="club-badge">3W · 5W · 7W</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">🔀</div>
+        <div class="club-name">Hybrids</div>
+        <div class="club-range">140–210 yards</div>
+        <div class="club-desc">A cross between fairway woods and long irons. Easier to hit than long irons with more forgiveness on off-center strikes. Many beginners replace 3 and 4-irons with hybrids.</div>
+        <span class="club-badge">Replaces 2–4 iron</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">⚙️</div>
+        <div class="club-name">Irons (3–9)</div>
+        <div class="club-range">80–200 yards</div>
+        <div class="club-desc">The workhorse of your bag. Lower numbered irons travel farther with less loft; higher numbers (like 9-iron) go shorter and higher. Used for approach shots to the green.</div>
+        <span class="club-badge">7 clubs</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">🎯</div>
+        <div class="club-name">Pitching Wedge</div>
+        <div class="club-range">80–130 yards</div>
+        <div class="club-desc">The highest-lofted iron (44–48°). Used for full approach shots and short pitch shots around the green. Often the most-used iron for beginners.</div>
+        <span class="club-badge">Loft: 44–48°</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">🏖️</div>
+        <div class="club-name">Sand Wedge</div>
+        <div class="club-range">40–90 yards</div>
+        <div class="club-desc">Designed with a wide, bouncy sole to glide through sand bunkers. Also effective for high, soft chip shots around the green when you need the ball to stop quickly.</div>
+        <span class="club-badge">Loft: 54–58°</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">🔪</div>
+        <div class="club-name">Gap Wedge</div>
+        <div class="club-range">90–110 yards</div>
+        <div class="club-desc">Fills the distance "gap" between pitching and sand wedge. Not always in a beginner's bag but valuable as you develop your short game.</div>
+        <span class="club-badge">Loft: 50–52°</span>
+      </div>
+
+      <div class="club-card">
+        <div class="club-icon">🌙</div>
+        <div class="club-name">Lob Wedge</div>
+        <div class="club-range">20–60 yards</div>
+        <div class="club-desc">The highest-lofted club in most bags. Creates an extremely high, short shot ideal for clearing obstacles or stopping the ball fast on tight pin positions.</div>
+        <span class="club-badge">Loft: 58–64°</span>
+      </div>
+
+      <div class="club-card" style="background: linear-gradient(135deg,#f5f0e8,#fff);">
+        <div class="club-icon">🕳️</div>
+        <div class="club-name">Putter</div>
+        <div class="club-range">On the green</div>
+        <div class="club-desc">Used exclusively on and around the putting green to roll the ball into the hole. Available in blade, mallet, and mid-mallet styles. No loft needed — just precision and feel.</div>
+        <span class="club-badge">Most-used club</span>
+      </div>
+
+    </div>
+
+    <div class="clubs-note reveal reveal-delay-2">
+      <div class="clubs-note-icon">📋</div>
+      <div class="clubs-note-text">
+        <strong>The 14-Club Rule:</strong> Under official Rules of Golf, you may carry a maximum of 14 clubs during a round. Carrying more results in a penalty of <strong>2 strokes per hole</strong> where the violation occurred (max 4 strokes). Beginners often start with 7–9 clubs and build up.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════ EQUIPMENT ═══════════ -->
+<section id="equipment">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label" style="color:var(--gold-light);">What To Bring</p>
+      <h2 class="section-title" style="color:var(--cream);">Essential <em style="color:var(--green-pale)">Equipment</em></h2>
+      <p class="section-intro">Beyond clubs, a well-prepared golfer carries several items that improve performance, protect the course, and keep play moving smoothly.</p>
+    </div>
+
+    <div class="equipment-grid">
+
+      <div class="equipment-category reveal reveal-delay-1">
+        <div class="equipment-cat-title">⛳ Golf Balls</div>
+        <div class="equipment-cat-sub">Your Most Consumed Item</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div><strong>2-piece balls</strong> — Best for beginners. Durable, low spin, maximum distance. (e.g., Titleist TruFeel, Callaway Supersoft)</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>3-piece balls</strong> — Intermediate players. More spin control and feel around the green.</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Tour balls</strong> — For low handicappers. Maximum performance, higher cost (e.g., Titleist Pro V1)</div></li>
+        </ul>
+        <span class="eq-essential-tag">★ Essential</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-2">
+        <div class="equipment-cat-title">🧤 Glove</div>
+        <div class="equipment-cat-sub">Grip & Blister Prevention</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div>Worn on the <strong>lead hand</strong> (left hand for right-handed players)</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Cadet fit</strong> for wider, shorter fingers; regular fit for longer fingers</div></li>
+          <li><div class="equipment-item-dot"></div><div>Replace when the palm or thumb wears through</div></li>
+          <li><div class="equipment-item-dot"></div><div>Remove during putting — many pros do this for better feel</div></li>
+        </ul>
+        <span class="eq-essential-tag">★ Essential</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-3">
+        <div class="equipment-cat-title">🔧 Divot Repair Tool</div>
+        <div class="equipment-cat-sub">Course Care & Etiquette</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div>Used to repair <strong>pitch marks</strong> (ball impact craters) on the green</div></li>
+          <li><div class="equipment-item-dot"></div><div>Insert at 45° angle, push forward — do <em>not</em> pry upward</div></li>
+          <li><div class="equipment-item-dot"></div><div>Always fix your own mark <strong>and one more</strong> as good etiquette</div></li>
+          <li><div class="equipment-item-dot"></div><div>Some tools double as a ball marker</div></li>
+        </ul>
+        <span class="eq-essential-tag">★ Essential</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-1">
+        <div class="equipment-cat-title">🪙 Ball Marker</div>
+        <div class="equipment-cat-sub">Marking Your Position</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div>A small flat disc placed behind your ball on the green when others are putting</div></li>
+          <li><div class="equipment-item-dot"></div><div>Rules require you to mark before lifting — failure is a <strong>1-stroke penalty</strong></div></li>
+          <li><div class="equipment-item-dot"></div><div>A coin works perfectly; many golfers use personalized markers</div></li>
+          <li><div class="equipment-item-dot"></div><div>Can be moved one putter-head length if it's in another player's line</div></li>
+        </ul>
+        <span class="eq-essential-tag">★ Essential</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-2">
+        <div class="equipment-cat-title">🏌️ Tees</div>
+        <div class="equipment-cat-sub">Setting Up Your Drive</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div><strong>Long tees (3.25")</strong> — For driver; tee ball so equator aligns with top of clubhead</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Short tees (1.5–2")</strong> — For irons and hybrids off the tee box</div></li>
+          <li><div class="equipment-item-dot"></div><div>Castle/castle tees reduce side spin; good for beginners</div></li>
+          <li><div class="equipment-item-dot"></div><div>Bring 10–15 per round — they break often</div></li>
+        </ul>
+        <span class="eq-essential-tag">★ Essential</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-3">
+        <div class="equipment-cat-title">🧺 Golf Bag</div>
+        <div class="equipment-cat-sub">Your Mobile Locker</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div><strong>Stand bag</strong> — Lightweight, folds-out legs; best for walking</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Cart bag</strong> — Heavier but more storage; designed for riding carts</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Staff bag</strong> — Full-size tour bags; heavy and impractical for most</div></li>
+          <li><div class="equipment-item-dot"></div><div>Look for a 14-way divider top to organize all clubs</div></li>
+        </ul>
+        <span class="eq-essential-tag">★ Essential</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-1">
+        <div class="equipment-cat-title">🧻 Towel</div>
+        <div class="equipment-cat-sub">Club & Ball Cleaning</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div>Clip one end to your bag ring; use the dry side for clubs, wet side for balls</div></li>
+          <li><div class="equipment-item-dot"></div><div>Clean clubfaces before every shot — dirt affects direction and spin</div></li>
+          <li><div class="equipment-item-dot"></div><div>Microfiber towels dry fastest and cause least wear on club faces</div></li>
+        </ul>
+        <span class="eq-essential-tag">Recommended</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-2">
+        <div class="equipment-cat-title">📝 Scorecard & Pencil</div>
+        <div class="equipment-cat-sub">Keeping Track</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div>Provided free at the pro shop or first tee for every round</div></li>
+          <li><div class="equipment-item-dot"></div><div>Shows hole number, par, yardages, and handicap index per hole</div></li>
+          <li><div class="equipment-item-dot"></div><div>In competition, you record a <strong>playing partner's</strong> score (not your own)</div></li>
+          <li><div class="equipment-item-dot"></div><div>Always keep a backup pencil — they disappear quickly</div></li>
+        </ul>
+        <span class="eq-essential-tag">Required in comp.</span>
+      </div>
+
+      <div class="equipment-category reveal reveal-delay-3">
+        <div class="equipment-cat-title">☀️ Extras to Consider</div>
+        <div class="equipment-cat-sub">Comfort & Performance</div>
+        <ul class="equipment-items">
+          <li><div class="equipment-item-dot"></div><div><strong>Rangefinder/GPS</strong> — Measure exact distance to the pin</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Umbrella</strong> — A collapsible golf umbrella fits most bags</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Sunscreen & sunglasses</strong> — 4+ hours in the sun adds up</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Waterproof jacket</strong> — Weather changes fast on the course</div></li>
+          <li><div class="equipment-item-dot"></div><div><strong>Snacks & water</strong> — Energy management across 18 holes matters</div></li>
+        </ul>
+        <span class="eq-essential-tag">Nice to Have</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════ RULES ═══════════ -->
+<section id="rules">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Play by the Book</p>
+      <h2 class="section-title">Rules &amp; <em>Penalties</em></h2>
+      <p class="section-intro">Golf is largely self-officiated. Understanding the core rules keeps your game honest and your pace on track.</p>
+    </div>
+
+    <div class="rules-layout">
+      <!-- Accordion Rules -->
+      <div class="rules-list reveal">
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">01</span>
+            <span class="rule-title">Out of Bounds (OB)</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            Marked by white stakes or white lines. If your ball crosses these boundaries, it is out of play. You must replay from the original spot with a penalty. Use the stroke-and-distance rule: count the original stroke, add a 1-stroke penalty, and replay.
+            <br><span class="penalty-tag">⚠ Stroke + Distance Penalty</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">02</span>
+            <span class="rule-title">Lost Ball</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            You have 3 minutes to search for your ball. If not found, it is considered lost. Same penalty as OB: stroke-and-distance — return to where you last played and hit again, adding one penalty stroke. To save time, always play a provisional ball before searching.
+            <br><span class="penalty-tag">⚠ 1 Stroke + Replay</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">03</span>
+            <span class="rule-title">Water Hazards (Penalty Areas)</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            Marked by <strong>yellow stakes</strong> (standard) or <strong>red stakes</strong> (lateral). For yellow: replay from original position, or drop behind the hazard keeping the entry point between you and the hole. For red: also allowed to drop within 2 club-lengths of where ball entered. Either way, 1-stroke penalty.
+            <br><span class="penalty-tag">⚠ 1 Stroke Penalty</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">04</span>
+            <span class="rule-title">Unplayable Ball</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            You may declare your ball unplayable anywhere except in a penalty area. Options: (1) replay from original spot, (2) drop within 2 club-lengths of the ball (not nearer hole), (3) drop on a line behind the ball keeping it between you and the hole. All cost 1 penalty stroke.
+            <br><span class="penalty-tag">⚠ 1 Stroke Penalty</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">05</span>
+            <span class="rule-title">Dropping Rules</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            When taking a drop, the ball must be dropped from knee height and land in a defined relief area. The ball must not roll outside the relief area, nearer to the hole, or into a hazard. If it does, re-drop. On the third attempt you may place the ball.
+            <br><span class="note-tag">ℹ No Penalty for Procedure</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">06</span>
+            <span class="rule-title">Wrong Ball</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            Playing someone else's ball incurs a 2-stroke penalty in stroke play, or loss of hole in match play. You must correct the mistake by finding and playing your own ball. Always mark your ball with a unique identifier to avoid confusion.
+            <br><span class="penalty-tag">⚠ 2 Stroke Penalty</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">07</span>
+            <span class="rule-title">Improving Your Lie</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            You may not press down grass, move loose soil, or otherwise improve the area of your swing, stance, or line of play — unless a local rule (like "preferred lies") is in effect. Breaking this rule costs 2 penalty strokes. Casual water and ground under repair allow free relief.
+            <br><span class="penalty-tag">⚠ 2 Stroke Penalty</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">08</span>
+            <span class="rule-title">Ball on the Putting Green</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            You must mark and lift your ball before it can be cleaned on the green. If your ball hits the flagstick while putting (it's now allowed to leave the pin in), there's no penalty. If another player's ball on the green is struck by yours, you are penalized 2 strokes — always ask nearby players to mark.
+            <br><span class="note-tag">ℹ Flagstick: No Penalty to Leave In</span>
+          </div>
+        </div>
+
+        <div class="rule-item" onclick="toggleRule(this)">
+          <div class="rule-header">
+            <span class="rule-number">09</span>
+            <span class="rule-title">Slow Play</span>
+            <span class="rule-toggle">+</span>
+          </div>
+          <div class="rule-body">
+            You are allotted 40 seconds to play your shot once it's your turn. Repeated slow play receives a warning, then a 1-stroke penalty per offence in competition. In casual play, good etiquette means keeping up with the group ahead — not the one behind.
+            <br><span class="penalty-tag">⚠ 1 Stroke (Competition)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <div class="rules-sidebar reveal reveal-delay-2">
+
+        <div class="penalty-card">
+          <div class="penalty-card-title">Quick Penalty Reference</div>
+          <table class="penalty-table">
+            <tr>
+              <td>Out of Bounds</td>
+              <td>+1 stroke & replay</td>
+            </tr>
+            <tr>
+              <td>Lost Ball</td>
+              <td>+1 stroke & replay</td>
+            </tr>
+            <tr>
+              <td>Water Hazard</td>
+              <td>+1 stroke</td>
+            </tr>
+            <tr>
+              <td>Unplayable Lie</td>
+              <td>+1 stroke</td>
+            </tr>
+            <tr>
+              <td>Wrong Ball</td>
+              <td>+2 strokes</td>
+            </tr>
+            <tr>
+              <td>Improve Lie</td>
+              <td>+2 strokes</td>
+            </tr>
+            <tr>
+              <td>14+ Clubs</td>
+              <td>+2/hole (max +4)</td>
+            </tr>
+            <tr>
+              <td>Slow Play</td>
+              <td>+1 stroke (comp)</td>
+            </tr>
+            <tr>
+              <td>Disqualification</td>
+              <td>Signing wrong card</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="etiquette-card">
+          <div class="etiquette-title">⛳ Course Etiquette</div>
+          <ul class="etiquette-items">
+            <li>Repair your divots with sand/seed mix provided</li>
+            <li>Rake bunkers after playing from them</li>
+            <li>Stay silent and still while others are hitting</li>
+            <li>Furthest from the hole plays first</li>
+            <li>Keep up with the group ahead of you</li>
+            <li>Shout "Fore!" if your ball heads toward people</li>
+            <li>Never walk on another player's putting line</li>
+            <li>Put the flagstick back carefully — don't drop it</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════ SCORING ═══════════ -->
+<section id="scoring">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">How to Keep Score</p>
+      <h2 class="section-title">Scoring &amp; <em>Terminology</em></h2>
+      <p class="section-intro">Golf scoring revolves around "par" — the expected number of strokes to complete each hole. Every score has a name tied to how it relates to par.</p>
+    </div>
+
+    <div class="scoring-grid reveal">
+      <div class="score-card">
+        <div class="score-name">Condor</div>
+        <div class="score-rel">−4</div>
+        <div class="score-desc">4 under par. Astronomically rare. Only ever recorded on par-5s as a hole-in-one.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Albatross</div>
+        <div class="score-rel">−3</div>
+        <div class="score-desc">3 under par. Also called "double eagle." Extremely rare — a 2 on a par-5.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Eagle</div>
+        <div class="score-rel">−2</div>
+        <div class="score-desc">2 under par. Celebrated achievement — a hole completed in 2 fewer strokes than expected.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Birdie</div>
+        <div class="score-rel">−1</div>
+        <div class="score-desc">1 under par. A great result on any hole. Common among good amateur players.</div>
+      </div>
+      <div class="score-card" style="border: 2px solid var(--gold);">
+        <div class="score-name">Par</div>
+        <div class="score-rel">E</div>
+        <div class="score-desc">Even par. The expected score. Playing to par on all 18 is an excellent round.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Bogey</div>
+        <div class="score-rel">+1</div>
+        <div class="score-desc">1 over par. Very common for beginners. "Bogey golfer" describes someone scoring around 90.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Double Bogey</div>
+        <div class="score-rel">+2</div>
+        <div class="score-desc">2 over par. Happens to everyone. The key is to recover mentally and move on.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Triple Bogey</div>
+        <div class="score-rel">+3</div>
+        <div class="score-desc">3 over par. In casual play, consider picking up to maintain pace. Don't dwell on it.</div>
+      </div>
+    </div>
+
+    <div class="handicap-explainer reveal">
+      <div class="handicap-text">
+        <p class="section-label" style="color:var(--gold-light);">Leveling the Field</p>
+        <h3 class="handicap-title">What Is a Golf Handicap?</h3>
+        <p class="handicap-body">
+          A handicap is a numerical measure of your potential ability relative to par. It allows players of different skill levels to compete fairly. A beginner might have a handicap of 28, meaning they're expected to shoot 28 over par on a standard course. <br><br>
+          Handicaps are calculated using your best recent rounds and the difficulty of the courses played (expressed as Course Rating and Slope). Your World Handicap System (WHS) index is recognized globally at any course.
+          <br><br>
+          <strong style="color:var(--cream);">Par</strong> on most courses is 72 for 18 holes (typically fourteen par-4s, two par-3s, and two par-5s). A standard round takes 4–4.5 hours for a group of four.
+        </p>
+      </div>
+      <div class="handicap-stats">
+        <div class="hstat">
+          <div class="hstat-label">Average Beginner Score</div>
+          <div class="hstat-value">100–115</div>
+          <div class="hstat-sub">For an 18-hole round (par 72)</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-label">Typical Handicap Range</div>
+          <div class="hstat-value">0 – 54</div>
+          <div class="hstat-sub">0 = scratch golfer · 54 = max index</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-label">Holes Per Round</div>
+          <div class="hstat-value">18</div>
+          <div class="hstat-sub">Or 9 for a shorter round</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════ COURSE ANATOMY ═══════════ -->
+<section id="course">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Where It All Happens</p>
+      <h2 class="section-title">Anatomy of <em>a Hole</em></h2>
+      <p class="section-intro">Each of the 18 holes on a golf course is its own unique challenge. Understanding the different zones helps you choose the right club and strategy.</p>
+    </div>
+
+    <div class="course-layout reveal">
+      <div>
+        <!-- SVG illustration of a golf hole -->
+        <div class="course-visual">
+          <svg class="course-svg" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky gradient -->
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a3a1a"/>
+                <stop offset="100%" stop-color="#2d6b2a"/>
+              </linearGradient>
+              <linearGradient id="fairwayGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a7a35"/>
+                <stop offset="100%" stop-color="#4a8040"/>
+              </linearGradient>
+              <linearGradient id="roughGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2d5a27"/>
+                <stop offset="100%" stop-color="#1a3a1a"/>
+              </linearGradient>
+            </defs>
+            <!-- Background -->
+            <rect width="500" height="420" fill="url(#skyGrad)"/>
+
+            <!-- Rough sides -->
+            <path d="M0,100 Q50,80 0,60 L0,420 L500,420 L500,60 Q450,80 500,100 Q400,130 350,120 Q300,150 250,130 Q200,150 150,120 Q100,130 0,100Z" fill="#2a5225" opacity="0.8"/>
+
+            <!-- Fairway -->
+            <path d="M120,420 Q150,300 160,200 Q170,150 200,120 Q230,100 250,95 Q270,100 300,120 Q330,150 340,200 Q350,300 380,420Z" fill="url(#fairwayGrad)"/>
+
+            <!-- Green -->
+            <ellipse cx="250" cy="105" rx="55" ry="32" fill="#5cb85c"/>
+            <ellipse cx="250" cy="105" rx="50" ry="28" fill="#4da64d"/>
+
+            <!-- Tee box -->
+            <rect x="220" y="390" width="60" height="20" rx="2" fill="#3d7a38"/>
+            <rect x="230" y="385" width="40" height="10" rx="2" fill="#4a8a45"/>
+
+            <!-- Bunker left of green -->
+            <ellipse cx="185" cy="118" rx="28" ry="14" fill="#d4c080" opacity="0.9"/>
+            <ellipse cx="185" cy="118" rx="24" ry="11" fill="#e8d490"/>
+
+            <!-- Bunker right of fairway -->
+            <ellipse cx="330" cy="240" rx="25" ry="12" fill="#d4c080" opacity="0.9"/>
+            <ellipse cx="330" cy="240" rx="21" ry="9" fill="#e8d490"/>
+
+            <!-- Water hazard -->
+            <ellipse cx="170" cy="280" rx="35" ry="18" fill="#2a6090" opacity="0.85"/>
+            <ellipse cx="170" cy="278" rx="30" ry="14" fill="#3a70a0" opacity="0.6"/>
+
+            <!-- Trees left -->
+            <circle cx="60" cy="200" r="28" fill="#1a4a18"/>
+            <circle cx="50" cy="220" r="22" fill="#1d5520"/>
+            <circle cx="75" cy="215" r="18" fill="#226025"/>
+            <circle cx="40" cy="160" r="20" fill="#1a4a18"/>
+            <circle cx="65" cy="150" r="16" fill="#1d5520"/>
+
+            <!-- Trees right -->
+            <circle cx="440" cy="210" r="26" fill="#1a4a18"/>
+            <circle cx="455" cy="230" r="20" fill="#1d5520"/>
+            <circle cx="425" cy="225" r="18" fill="#226025"/>
+            <circle cx="460" cy="170" r="22" fill="#1a4a18"/>
+            <circle cx="435" cy="160" r="17" fill="#1d5520"/>
+
+            <!-- Flag -->
+            <line x1="250" y1="50" x2="250" y2="92" stroke="#f0f0f0" stroke-width="2"/>
+            <polygon points="250,50 272,60 250,70" fill="#c9a84c"/>
+
+            <!-- Hole cup -->
+            <circle cx="250" cy="93" r="4" fill="#111" opacity="0.7"/>
+
+            <!-- Tee marker -->
+            <circle cx="237" cy="395" r="5" fill="#ff4444"/>
+            <circle cx="263" cy="395" r="5" fill="#ff4444"/>
+
+            <!-- Labels -->
+            <text x="250" y="30" text-anchor="middle" fill="#c9a84c" font-family="serif" font-size="11" font-style="italic">Green &amp; Pin</text>
+            <text x="170" y="145" text-anchor="middle" fill="#f5f0e8" font-family="sans-serif" font-size="9" opacity="0.9">Bunker</text>
+            <text x="330" y="232" text-anchor="middle" fill="#f5f0e8" font-family="sans-serif" font-size="9" opacity="0.9">Bunker</text>
+            <text x="170" y="277" text-anchor="middle" fill="#e8f4ff" font-family="sans-serif" font-size="9" font-weight="bold">Water</text>
+            <text x="250" y="355" text-anchor="middle" fill="#c9a84c" font-family="serif" font-size="10" font-style="italic">Fairway</text>
+            <text x="75" y="195" text-anchor="middle" fill="#a8e8a0" font-family="sans-serif" font-size="9" opacity="0.8">Rough</text>
+            <text x="425" y="200" text-anchor="middle" fill="#a8e8a0" font-family="sans-serif" font-size="9" opacity="0.8">Rough</text>
+            <text x="250" y="412" text-anchor="middle" fill="#f5f0e8" font-family="sans-serif" font-size="9" opacity="0.9">Tee Box</text>
+
+            <!-- Yardage markers -->
+            <line x1="200" y1="340" x2="300" y2="340" stroke="rgba(201,168,76,0.4)" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="250" y="336" text-anchor="middle" fill="rgba(201,168,76,0.6)" font-family="sans-serif" font-size="8">← 400 yards →</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hole-anatomy">
+
+        <div class="anatomy-item">
+          <div class="anatomy-emoji">🟥</div>
+          <div>
+            <div class="anatomy-name">Tee Box</div>
+            <div class="anatomy-desc">The designated starting area for each hole. Multiple tee sets (colored markers) offer different distances for varying skill levels. Red/gold = shortest, blue/black = longest.</div>
+          </div>
+        </div>
+
+        <div class="anatomy-item">
+          <div class="anatomy-emoji">🟩</div>
+          <div>
+            <div class="anatomy-name">Fairway</div>
+            <div class="anatomy-desc">Short-mown grass between the tee and green. The ideal landing zone — provides a clean lie for your next shot. Width varies from 20 to 60+ yards depending on hole design.</div>
+          </div>
+        </div>
+
+        <div class="anatomy-item">
+          <div class="anatomy-emoji">🌿</div>
+          <div>
+            <div class="anatomy-name">Rough</div>
+            <div class="anatomy-desc">Longer grass bordering the fairway. Balls here are harder to control. Primary rough is slightly long; secondary (deep) rough significantly reduces distance and control.</div>
+          </div>
+        </div>
+
+        <div class="anatomy-item">
+          <div class="anatomy-emoji">🏖️</div>
+          <div>
+            <div class="anatomy-name">Bunkers (Sand Traps)</div>
+            <div class="anatomy-desc">Sand-filled hazards placed strategically near fairways and greens. Require a sand wedge and a specific "explosion" technique to escape. Always rake after use.</div>
+          </div>
+        </div>
+
+        <div class="anatomy-item">
+          <div class="anatomy-emoji">💧</div>
+          <div>
+            <div class="anatomy-name">Water Hazards</div>
+            <div class="anatomy-desc">Ponds, lakes, streams, or any body of water marked by yellow or red stakes. Balls entering water incur a 1-stroke penalty. You may never ground your club in a penalty area.</div>
+          </div>
+        </div>
+
+        <div class="anatomy-item">
+          <div class="anatomy-emoji">⛳</div>
+          <div>
+            <div class="anatomy-name">The Green &amp; Pin</div>
+            <div class="anatomy-desc">Ultra-short mown grass surrounding the hole (4.25" diameter cup). The flagstick (pin) marks the hole's location. Speed and slope reading are key skills on the green.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════ LEGENDS ═══════════ -->
+<section id="legends">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Hall of Fame</p>
+      <h2 class="section-title">The <em>Legends</em> of Golf</h2>
+      <p class="section-intro">A handful of players have transcended the sport, redefining what was thought possible. These are the names etched forever into the history of the game.</p>
+    </div>
+
+    <!-- Summary stat boxes -->
+    <div class="legends-intro-grid reveal reveal-delay-1">
+      <div class="legend-stat-box">
+        <div class="lsb-num">82</div>
+        <div class="lsb-label">Tiger's PGA Tour Wins</div>
+        <div class="lsb-sub">Equal all-time record with Sam Snead</div>
+      </div>
+      <div class="legend-stat-box">
+        <div class="lsb-num">18</div>
+        <div class="lsb-label">Jack Nicklaus Major Titles</div>
+        <div class="lsb-sub">The greatest major record in history</div>
+      </div>
+      <div class="legend-stat-box">
+        <div class="lsb-num">5</div>
+        <div class="lsb-label">Ballesteros Majors Won</div>
+        <div class="lsb-sub">Europe's most beloved champion</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TIGER WOODS ── -->
+  <div class="section-inner" style="padding-bottom:0">
+    <div class="player-card reveal">
+      <div class="player-portrait" style="background: linear-gradient(160deg, #0a1a0a, #1a3a1a, #2a5a2a);">
+        <div class="player-portrait-bg">🐯</div>
+        <div class="player-portrait-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(10,26,10,0.3) 60%, transparent 100%);"></div>
+        <div class="player-portrait-number">15</div>
+        <div class="player-portrait-flag">🇺🇸</div>
+        <div class="player-portrait-name">Eldrick "Tiger" Woods</div>
+      </div>
+      <div class="player-info">
+        <div class="player-era">1996 – Present · United States</div>
+        <div class="player-name">Tiger Woods</div>
+        <div class="player-nickname">"The Tiger" · Born December 30, 1975</div>
+
+        <div class="player-bio">
+          <p>Eldrick Tont "Tiger" Woods is widely regarded as the greatest golfer of all time and one of the most influential athletes in the history of sport. Born in Cypress, California, Woods was introduced to golf by his father Earl at the extraordinary age of two, appearing on a television show demonstrating his swing at just three years old.</p>
+          <p>He dominated junior and amateur golf before turning professional at 20 in August 1996. Within nine months he had won his first Masters Tournament — becoming the youngest Masters champion at 21 and the first person of Black and Asian heritage to win a major. His victory margin of 12 strokes and score of 18-under-par shattered records and announced his arrival to a global audience.</p>
+          <p>At his peak in the early 2000s, Woods was simply untouchable. He held all four major titles simultaneously from 2000 to 2001 — a feat journalists called the "Tiger Slam" — and won the 2000 US Open by a record 15 strokes. His combination of raw power, short-game wizardry, and ice-cold competitive temperament was unlike anything the sport had seen.</p>
+          <p>His story also encompasses remarkable adversity — personal scandal in 2009, multiple back surgeries, and a near-fatal car accident in February 2021 that shattered bones in his right leg. His comeback to competitive golf, and his emotional win at the 2019 Masters (his first major in 11 years), moved the sporting world to tears.</p>
+        </div>
+
+        <div class="player-stats-row">
+          <div class="pstat"><div class="pstat-val">15</div><div class="pstat-key">Majors</div></div>
+          <div class="pstat"><div class="pstat-val">82</div><div class="pstat-key">PGA Wins</div></div>
+          <div class="pstat"><div class="pstat-val">683</div><div class="pstat-key">Weeks at #1</div></div>
+          <div class="pstat"><div class="pstat-val">5</div><div class="pstat-key">Masters Titles</div></div>
+        </div>
+
+        <div class="major-label">Major Titles</div>
+        <div class="player-majors">
+          <span class="major-tag won">Masters × 5</span>
+          <span class="major-tag won">US Open × 3</span>
+          <span class="major-tag won">The Open × 3</span>
+          <span class="major-tag won">PGA Championship × 4</span>
+        </div>
+
+        <blockquote class="player-quote" style="margin-top:24px;">
+          "No matter how good you get, you can always get better — and that's the exciting part."
+          <cite>— Tiger Woods</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEVE BALLESTEROS ── -->
+  <div class="section-inner" style="padding-top:3px; padding-bottom:0;">
+    <div class="player-card reverse reveal">
+      <div class="player-info">
+        <div class="player-era">1974 – 2007 · Spain</div>
+        <div class="player-name">Severiano Ballesteros</div>
+        <div class="player-nickname">"Seve" · April 9, 1957 – May 7, 2011</div>
+
+        <div class="player-bio">
+          <p>Severiano "Seve" Ballesteros Sota was a Spanish professional golfer and one of the most charismatic, creative, and beloved figures in the history of the sport. Born in Pedrena, a small village in Cantabria, northern Spain, Ballesteros grew up in modest circumstances, learning the game by hitting stones on the beach with a single cut-down 3-iron — a club he would master with astonishing skill.</p>
+          <p>He turned professional at 17 and burst onto the world stage at the 1976 Open Championship at Royal Birkdale, finishing joint runner-up at the age of 19, sharing the lead with Jack Nicklaus before eventually finishing second. The golfing world had found its new star. Three years later, he won The Open at Royal Lytham &amp; St Annes, becoming the first continental European to win a major in the 20th century.</p>
+          <p>His style was unlike any other. Where most champions valued precision and conservative strategy, Seve played with wild, swashbuckling flair — escaping from car parks, rough, and impossible positions with seemingly magical recovery shots. His 1980 and 1983 Masters titles, along with three Open Championships, cemented his legacy, but it was his passion and emotion that captured hearts worldwide.</p>
+          <p>Beyond his individual achievements, Ballesteros transformed the Ryder Cup. As a player and later captain, he inspired the European team to legendary victories, turning the once one-sided contest into one of sport's greatest rivalries. He was diagnosed with a brain tumour in 2008 and passed away in May 2011 at just 54, mourned across the world. The European Tour's Order of Merit trophy bears his name to this day.</p>
+        </div>
+
+        <div class="player-stats-row">
+          <div class="pstat"><div class="pstat-val">5</div><div class="pstat-key">Majors</div></div>
+          <div class="pstat"><div class="pstat-val">50+</div><div class="pstat-key">Euro Tour Wins</div></div>
+          <div class="pstat"><div class="pstat-val">8</div><div class="pstat-key">Ryder Cup Teams</div></div>
+          <div class="pstat"><div class="pstat-val">1</div><div class="pstat-key">Ryder Cup Captain</div></div>
+        </div>
+
+        <div class="major-label">Major Titles</div>
+        <div class="player-majors">
+          <span class="major-tag won">Masters × 2</span>
+          <span class="major-tag won">The Open × 3</span>
+          <span class="major-tag">US Open × 0</span>
+          <span class="major-tag">PGA Championship × 0</span>
+        </div>
+
+        <blockquote class="player-quote" style="margin-top:24px;">
+          "I see things in a different way. I always have. For me, golf is about feeling, and you cannot teach feeling."
+          <cite>— Severiano Ballesteros</cite>
+        </blockquote>
+      </div>
+      <div class="player-portrait" style="background: linear-gradient(160deg, #1a1a0a, #3a2a0a, #5a4a1a);">
+        <div class="player-portrait-bg">🦅</div>
+        <div class="player-portrait-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(26,26,10,0.3) 60%, transparent 100%);"></div>
+        <div class="player-portrait-number">5</div>
+        <div class="player-portrait-flag">🇪🇸</div>
+        <div class="player-portrait-name">Severiano Ballesteros Sota</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── JACK NICKLAUS ── -->
+  <div class="section-inner" style="padding-top:3px; padding-bottom:0;">
+    <div class="player-card reveal">
+      <div class="player-portrait" style="background: linear-gradient(160deg, #0a0a1a, #1a2a3a, #2a4a5a);">
+        <div class="player-portrait-bg">🐻</div>
+        <div class="player-portrait-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(10,10,26,0.3) 60%, transparent 100%);"></div>
+        <div class="player-portrait-number">18</div>
+        <div class="player-portrait-flag">🇺🇸</div>
+        <div class="player-portrait-name">Jack William Nicklaus</div>
+      </div>
+      <div class="player-info">
+        <div class="player-era">1961 – 2005 · United States</div>
+        <div class="player-name">Jack Nicklaus</div>
+        <div class="player-nickname">"The Golden Bear" · Born January 21, 1940</div>
+
+        <div class="player-bio">
+          <p>Jack William Nicklaus is the greatest major champion in golf history, plain and simple. Born in Columbus, Ohio, Nicklaus won an unprecedented 18 professional major championships across a career spanning four decades — a record that has defined the benchmark by which all golfers are measured.</p>
+          <p>He turned professional in 1961 and immediately challenged the reigning king of golf, Arnold Palmer, winning the 1962 US Open in a playoff at Oakmont. Though initially unpopular with fans loyal to "Arnie," Nicklaus's consistent excellence and his remarkable rivalry with Palmer elevated the sport immeasurably.</p>
+          <p>Nicklaus was a supreme strategist — methodical, patient, and possessing an exceptional ability to peak at majors. He won at least one major in five different decades and his record includes 73 PGA Tour victories and 18 runner-up finishes in majors alone. His 1986 Masters victory at age 46, charging from behind to shoot a back-nine 30, is considered the most dramatic moment in major championship history.</p>
+          <p>Off the course, Nicklaus became one of golf's most celebrated designers, creating over 300 courses worldwide. He received the Presidential Medal of Freedom in 2005, the United States' highest civilian honour.</p>
+        </div>
+
+        <div class="player-stats-row">
+          <div class="pstat"><div class="pstat-val">18</div><div class="pstat-key">Majors</div></div>
+          <div class="pstat"><div class="pstat-val">73</div><div class="pstat-key">PGA Wins</div></div>
+          <div class="pstat"><div class="pstat-val">19</div><div class="pstat-key">Major Runner-Ups</div></div>
+          <div class="pstat"><div class="pstat-val">6</div><div class="pstat-key">Masters Titles</div></div>
+        </div>
+
+        <div class="major-label">Major Titles</div>
+        <div class="player-majors">
+          <span class="major-tag won">Masters × 6</span>
+          <span class="major-tag won">US Open × 4</span>
+          <span class="major-tag won">The Open × 3</span>
+          <span class="major-tag won">PGA Championship × 5</span>
+        </div>
+
+        <blockquote class="player-quote" style="margin-top:24px;">
+          "Focus on remedies, not faults."
+          <cite>— Jack Nicklaus</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ANNIKA SÖRENSTAM ── -->
+  <div class="section-inner" style="padding-top:3px;">
+    <div class="player-card reverse reveal">
+      <div class="player-info">
+        <div class="player-era">1992 – 2008 · Sweden</div>
+        <div class="player-name">Annika Sörenstam</div>
+        <div class="player-nickname">"The Queen of the LPGA" · Born October 9, 1970</div>
+
+        <div class="player-bio">
+          <p>Annika Sörenstam is universally considered the greatest female golfer in history. Born in Bro, Sweden, she dominated the LPGA Tour for over a decade with a combination of technical perfection, relentless work ethic, and competitive fire that set new standards for women's golf worldwide.</p>
+          <p>She turned professional in 1992 and quickly rose to the top, winning her first US Women's Open in 1995. Her peak years from 2001 to 2005 were historically dominant — in 2001 she shot a 59 in competition, the first woman ever to do so, and in 2004 she won 8 of the 20 LPGA events she entered. That year she won the Rolex Player of the Year award for a record eighth time.</p>
+          <p>In 2003, Sörenstam made history by becoming the first woman in 58 years to compete in a PGA Tour event, teeing it up at the Bank of America Colonial. While she missed the cut, her performance — hitting every fairway on the first nine — earned her a standing ovation and universal respect from her male peers.</p>
+          <p>She retired in 2008 with 72 LPGA titles and 10 major championships. In 2021, she received the Presidential Medal of Freedom. She remains the benchmark against which all women golfers are compared.</p>
+        </div>
+
+        <div class="player-stats-row">
+          <div class="pstat"><div class="pstat-val">10</div><div class="pstat-key">Majors</div></div>
+          <div class="pstat"><div class="pstat-val">72</div><div class="pstat-key">LPGA Wins</div></div>
+          <div class="pstat"><div class="pstat-val">8×</div><div class="pstat-key">Player of Year</div></div>
+          <div class="pstat"><div class="pstat-val">59</div><div class="pstat-key">Historic Low Round</div></div>
+        </div>
+
+        <div class="major-label">Major Titles (Selected)</div>
+        <div class="player-majors">
+          <span class="major-tag won">US Women's Open × 3</span>
+          <span class="major-tag won">Kraft Nabisco × 3</span>
+          <span class="major-tag won">LPGA Championship × 3</span>
+          <span class="major-tag won">Women's British Open × 1</span>
+        </div>
+
+        <blockquote class="player-quote" style="margin-top:24px;">
+          "I never wanted to be the best female golfer in the world. I wanted to be the best golfer in the world."
+          <cite>— Annika Sörenstam</cite>
+        </blockquote>
+      </div>
+      <div class="player-portrait" style="background: linear-gradient(160deg, #1a0a2a, #2a1a4a, #3a2a5a);">
+        <div class="player-portrait-bg">👑</div>
+        <div class="player-portrait-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(26,10,42,0.3) 60%, transparent 100%);"></div>
+        <div class="player-portrait-number">72</div>
+        <div class="player-portrait-flag">🇸🇪</div>
+        <div class="player-portrait-name">Annika Sörenstam</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⛳ The Golf Guide</div>
+  <p class="footer-tagline">Every great round starts with knowing the game</p>
+  <div class="footer-links">
+    <a href="#clubs">Clubs</a>
+    <a href="#equipment">Equipment</a>
+    <a href="#rules">Rules</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#course">The Course</a>
+    <a href="#legends">Legends</a>
+  </div>
+  <p class="footer-copy">An educational reference guide to the sport of golf. Not affiliated with the USGA or R&A.</p>
+</footer>
+
+<script>
+  // Accordion rules
+  function toggleRule(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.rule-item.open').forEach(r => r.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
